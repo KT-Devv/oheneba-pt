@@ -61,14 +61,14 @@ export const Navigation: React.FC = () => {
         aria-label="Primary"
       >
         <div className={cn('max-w-6xl mx-auto px-6 flex justify-between items-center transition-[padding] duration-300', scrolled ? 'py-3' : 'py-4')}>
-          {/* The mark spells "K.T"; the text completes the name. */}
+          {/* The mark spells "KT"; the text completes the name. */}
           <Link
             to="/"
-            aria-label="K.T Devv — Home"
-            className="group flex items-center gap-2.5 text-xl font-semibold font-mono text-accent tracking-tight hover:text-accent/80 transition-colors"
+            aria-label="Ktdevv — Home"
+            className="group flex items-center gap-1.5 text-xl font-semibold font-mono text-accent tracking-tight hover:text-accent/80 transition-colors"
           >
             <LogoMark className="h-9 w-9 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3" />
-            <span aria-hidden="true">Devv</span>
+            <span aria-hidden="true">devv</span>
           </Link>
           <div className="hidden md:flex items-center gap-1 font-mono text-sm">
             {navItems.map((item) => (
