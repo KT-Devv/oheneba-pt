@@ -131,7 +131,7 @@ export const education = [
     course: 'Computer Science',
     institution: 'Kwame Nkrumah University of Science and Technology',
     year: '2022 - 2026',
-    status: 'Graduated',
+    status: 'Completed · Graduating Feb 2027',
   },
 ];
 

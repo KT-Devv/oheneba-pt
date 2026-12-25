@@ -8,7 +8,7 @@ import { StatValue } from '@/components/StatValue';
 
 const story =
   'Passionate about full-stack development, IoT systems, robotics, and network technologies. ' +
-  'Computer Science graduate and national service personnel at CSIR-INSTI, working on research ' +
+  'Computer Scientist and national service personnel at CSIR-INSTI, working on research ' +
   'and robotics projects. Hands-on experience in web development, Arduino, LEGO robotics, ' +
   'and modern software engineering. I aim to make a positive impact through technology and ' +
   'inspire others in STEM.';
@@ -55,7 +55,7 @@ export const About: React.FC = () => {
           </BlurFade>
           <div className="space-y-8 text-gray-400 text-lg leading-relaxed">
             <BlurFade as="p">
-              I'm a Computer Science graduate of Kwame Nkrumah University of Science and Technology (KNUST) and I'm
+              I've completed my Computer Science degree at Kwame Nkrumah University of Science and Technology (KNUST), graduating in February 2027, and I'm
               currently serving as a national service personnel at CSIR-INSTI, where I work on research projects and robotics
               projects. My journey spans full-stack web development, mobile app creation, robotics, networking, and IoT systems.
             </BlurFade>
