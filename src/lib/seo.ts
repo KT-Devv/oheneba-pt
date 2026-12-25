@@ -16,7 +16,7 @@ export const pageMeta: Record<string, PageMeta> = {
   '/about': {
     title: 'About — K.T Devv',
     description:
-      'Computer Science graduate (KNUST) and national service personnel at CSIR-INSTI working on research and robotics projects. RiSE 2021 winner, WRO 2022 and 2025 competitor, STEM mentor.',
+      'Computer Scientist (KNUST, graduating February 2027) and national service personnel at CSIR-INSTI working on research and robotics projects. RiSE 2021 winner, WRO 2022 and 2025 competitor, STEM mentor.',
   },
   '/services': {
     title: 'Services & Skills — K.T Devv',
