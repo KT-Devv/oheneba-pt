@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://www.ktdevv.me';
-const SITE_NAME = 'K.T Devv';
+const SITE_NAME = 'Ktdevv';
 
 interface PageMeta {
   title: string;
@@ -9,32 +9,32 @@ interface PageMeta {
 /** Per-route metadata. Keep the paths in sync with public/sitemap.xml. */
 export const pageMeta: Record<string, PageMeta> = {
   '/': {
-    title: 'K.T Devv — Oheneba Ntim | Full-Stack, IoT & Robotics Developer',
+    title: 'Ktdevv — Oheneba Ntim | Full-Stack, IoT & Robotics Developer',
     description:
       'Oheneba Kwaku Tawiah Ntim — Full-Stack developer specializing in IoT, robotics, and web development. Explore projects, services and contact details.',
   },
   '/about': {
-    title: 'About — K.T Devv',
+    title: 'About — Ktdevv',
     description:
       'Computer Scientist (KNUST, graduating February 2027) and national service personnel at CSIR-INSTI working on research and robotics projects. RiSE 2021 winner, WRO 2022 and 2025 competitor, STEM mentor.',
   },
   '/services': {
-    title: 'Services & Skills — K.T Devv',
+    title: 'Services & Skills — Ktdevv',
     description:
       'Full-stack development, robotics and IoT, STEM tutoring, and tech consulting — plus the skills and tools I work with.',
   },
   '/projects': {
-    title: 'Projects — K.T Devv',
+    title: 'Projects — Ktdevv',
     description:
       'Featured work: mobile and web apps, an AI banking site, a construction management system, and LEGO Mindstorms robotics for WRO 2025.',
   },
   '/education': {
-    title: 'Education & Experience — K.T Devv',
+    title: 'Education & Experience — Ktdevv',
     description:
       'National service at CSIR-INSTI (research and robotics), BSc Computer Science from KNUST, and General Science at Our Lady of Grace SHS.',
   },
   '/contact': {
-    title: 'Contact — K.T Devv',
+    title: 'Contact — Ktdevv',
     description: 'Get in touch about opportunities, collaboration, or STEM outreach.',
   },
 };
