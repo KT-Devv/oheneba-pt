@@ -1,21 +1,27 @@
-import { useId } from 'react';
+/** One path per letter of "ktdevv", so each casts its own shadow. */
+const LETTERS = [
+  'M5 10v26M16 20l-11 9M10 25l7 11',
+  'M24 13v18q0 5 6 5h1M21 20h10',
+  'M54 10v26M54 28a8 8 0 1 0-16 0 8 8 0 1 0 16 0',
+  'M61 28h16a8 8 0 1 0-2.3 5.7',
+  'M83 20l7 16 7-16',
+  'M102 20l7 16 7-16',
+];
 
-/** The KT monogram — same artwork as /favicon.svg, inlined so it can scale with the UI. */
-export function LogoMark({ className }: { className?: string }) {
-  const gradientId = useId();
-
+/** The wordmark. /favicon.svg carries the short "kt" form. */
+export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id={gradientId} x1="9" y1="13" x2="57" y2="51" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#00d4aa" />
-          <stop offset="1" stopColor="#7cf5dc" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="14" fill="#0a0a0f" />
-      <rect x="1" y="1" width="62" height="62" rx="13" stroke="#00d4aa" strokeOpacity=".35" strokeWidth="2" />
-      <g stroke={`url(#${gradientId})`} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13.5 16v32M26 16 13.5 32l13 16M35 16h16M43 16v32" />
+    <svg viewBox="0 4 122 40" className={className} fill="none" aria-hidden="true">
+      <g strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        {LETTERS.map((d, i) => (
+          <path
+            key={d}
+            d={d}
+            // "kt" in the accent colour, "devv" in the text colour; both follow the theme.
+            className={i < 2 ? 'stroke-accent' : 'stroke-ink'}
+            style={{ filter: 'drop-shadow(1.5px 2.5px 1.5px rgb(0 0 0 / 0.35))' }}
+          />
+        ))}
       </g>
     </svg>
   );

@@ -2,101 +2,112 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 @layer base {
+  /* .on-zone keeps the light colours on the yellow areas in both themes. */
+  :root,
+  .on-zone {
+    --mat: 239 243 241;
+    --ink: 20 33 29;
+    --muted: 74 90 84;
+    --rule: 198 208 203;
+    --accent: 0 107 87;
+    --surface: 255 255 255;
+    --zone: 255 199 44;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --mat: 15 22 20;
+    --ink: 232 240 236;
+    --muted: 160 177 170;
+    --rule: 46 61 55;
+    --accent: 61 214 178;
+    --surface: 24 34 31;
+  }
+
   body {
-    @apply bg-void text-white font-sans antialiased;
+    @apply bg-mat font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #ffc72c;
+    color: #14211d;
   }
 }
 
-/* Subtle grid background */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+@layer components {
+  /* Type scale: wide and heavy for headings, normal width for everything else. */
+  .type-display {
+    font-size: clamp(2.375rem, 1.2rem + 4.4vw, 4.5rem);
+    font-stretch: 118%;
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .type-title {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    font-stretch: 114%;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+  }
+
+  .type-heading {
+    font-size: 1.375rem;
+    font-stretch: 108%;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.008em;
+  }
+
+  .wrap {
+    @apply mx-auto max-w-[1280px] pl-11 pr-9 md:px-20;
+  }
+
+  /* Inner pages have no line in the margin, so they use normal side padding on phones. */
+  .page {
+    @apply mx-auto max-w-[1280px] px-5 md:px-20;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center bg-accent px-6 py-3 font-semibold text-mat transition-colors duration-150 hover:bg-ink active:translate-y-px;
+  }
+
+  .link {
+    @apply font-semibold underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-150 hover:text-accent;
+  }
+
+  .field {
+    @apply block w-full border-2 border-ink bg-surface px-4 py-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent;
+  }
 }
 
-/* Glow line accent */
-.glow-line {
-  box-shadow: 0 0 20px rgba(0, 212, 170, 0.15);
-}
-
-/* Section title underline */
-.section-title::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 4px;
-  margin: 1rem auto 0;
-  background: linear-gradient(90deg, #00d4aa, transparent);
-  border-radius: 2px;
-}
-
-/* Left-aligned headings keep their underline flush left */
-.section-title-left::after {
-  margin-left: 0;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-void;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-border rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-accent/30;
-}
-
-/* Selection */
-::selection {
-  @apply bg-accent/30 text-white;
-}
-
-/* Visible keyboard focus everywhere */
-:focus-visible {
-  outline: 2px solid #00d4aa;
-  outline-offset: 3px;
-}
-
-/* Hide the native cursor while <SmoothCursor /> is active (mouse-like pointers only) */
-html.smooth-cursor-active,
-html.smooth-cursor-active * {
-  cursor: none !important;
-}
-
-/* Animations inside an offscreen section are paused (see usePauseOffscreen) */
-[data-offscreen='true'],
-[data-offscreen='true'] * {
-  animation-play-state: paused !important;
-}
-
-/* Respect users who ask for less motion: stop decorative CSS animation */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
-  }
-
-  .animate-marquee,
-  .animate-marquee-vertical,
-  .animate-meteor,
-  .animate-shimmer-slide,
-  .animate-spin-around,
-  .animate-gradient-x,
-  .animate-border-spin,
-  .animate-float,
-  .group:hover .group-hover\:animate-fly,
-  .animate-bounce {
-    animation: none !important;
-  }
-
-  .animate-spotlight {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
+    scroll-behavior: smooth;
   }
 }

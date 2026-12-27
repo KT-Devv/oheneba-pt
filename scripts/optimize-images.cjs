@@ -8,10 +8,6 @@ const images = [
     name: 'profile',
   },
   {
-    src: path.join(__dirname, '..', 'src', 'Images', 'Robot.jpg'),
-    name: 'robot',
-  },
-  {
     src: path.join(__dirname, '..', 'src', 'Images', 'projects', 'melora.jpg'),
     name: 'melora',
   },
