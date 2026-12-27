@@ -1,96 +1,27 @@
 import React from 'react';
-import { services, skillGroups, technologies } from '../data/portfolio';
-import { BlurFade } from '@/components/ui/blur-fade';
-import { MagicCard } from '@/components/ui/magic-card';
-import { Marquee } from '@/components/ui/marquee';
-import { SectionHeading } from '@/components/ui/section-heading';
+import { Link } from 'react-router-dom';
+import { services, technologies } from '../data/portfolio';
 
-const half = Math.ceil(technologies.length / 2);
-const techRows = [technologies.slice(0, half), technologies.slice(half)];
-
-export const Services: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-void bg-grid text-white pt-24">
-      {/* Services Section */}
-      <section className="py-24 md:py-32 px-6">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading number="02" title="My Services" as="h1" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-            {services.map((service, index) => {
-              const IconComponent = service.icon;
-              return (
-                <BlurFade key={service.title} delay={index * 0.08} className="h-full">
-                  <MagicCard className="h-full" contentClassName="p-8 text-center">
-                    <div className="flex justify-center mb-4 text-accent">
-                      <span className="rounded-xl border border-accent/20 bg-accent/10 p-3 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-glow-sm">
-                        <IconComponent className="w-8 h-8" />
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-white mb-3">{service.title}</h3>
-                    <p className="text-gray-500 text-sm">{service.description}</p>
-                  </MagicCard>
-                </BlurFade>
-              );
-            })}
+export const Services: React.FC = () => (
+  <div className="page pb-28 pt-16 md:pt-24">
+    <h1 className="type-display">What I can do for you</h1>
+    <ul className="mt-16 border-t-[10px] border-ink">
+      {services.map((service) => (
+        <li key={service.title} className="grid gap-x-12 gap-y-3 border-b border-rule py-9 md:grid-cols-[1fr_1.4fr]">
+          <h2 className="type-heading">{service.title}</h2>
+          <div>
+            <p className="max-w-[36rem] text-lg">{service.description}</p>
+            <p className="mt-2 text-base text-muted">{service.skills.join(', ')}</p>
           </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading title="Skill Set" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-            {skillGroups.map((group, index) => {
-              const IconComponent = group.icon;
-              return (
-                <BlurFade key={group.title} delay={index * 0.08} className="h-full">
-                  <MagicCard className="h-full" contentClassName="p-8">
-                    <div className="flex items-center gap-3 mb-6">
-                      <span className="rounded-xl border border-accent/20 bg-accent/10 p-2.5">
-                        <IconComponent className="w-6 h-6 text-accent" />
-                      </span>
-                      <h3 className="text-lg font-semibold text-white">{group.title}</h3>
-                    </div>
-                    <ul className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <li
-                          key={skill}
-                          className="bg-void/60 border border-border px-3 py-1.5 rounded-lg text-sm font-mono text-gray-400"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </MagicCard>
-                </BlurFade>
-              );
-            })}
-          </div>
-          <BlurFade className="text-center">
-            <h3 className="text-lg font-semibold mb-8 font-mono text-gray-400">Technologies & Tools</h3>
-            <div className="-mx-6 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] md:mx-0">
-              {techRows.map((row, rowIndex) => (
-                <Marquee
-                  key={rowIndex}
-                  reverse={rowIndex === 1}
-                  pauseOnHover
-                  className="[--duration:45s] [--gap:0.75rem]"
-                >
-                  {row.map((tech) => (
-                    <span
-                      key={tech}
-                      className="bg-surface/80 border border-border hover:border-accent/40 px-4 py-2 rounded-lg text-sm font-mono text-gray-400 hover:text-accent transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </Marquee>
-              ))}
-            </div>
-          </BlurFade>
-        </div>
-      </section>
-    </div>
-  );
-};
+        </li>
+      ))}
+    </ul>
+    <section className="mt-20 grid gap-x-12 gap-y-5 md:grid-cols-[1fr_1.4fr]">
+      <h2 className="type-title">Tools I use</h2>
+      <p className="max-w-[36rem] text-lg leading-loose">{technologies.join(', ')}</p>
+    </section>
+    <p className="mt-16">
+      <Link to="/contact" className="btn">Contact me</Link>
+    </p>
+  </div>
+);

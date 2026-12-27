@@ -1,32 +1,10 @@
-import Code2 from 'lucide-react/dist/esm/icons/code-2.js';
-import Globe from 'lucide-react/dist/esm/icons/globe.js';
-import Cpu from 'lucide-react/dist/esm/icons/cpu.js';
-import BookOpen from 'lucide-react/dist/esm/icons/book-open.js';
-import Lightbulb from 'lucide-react/dist/esm/icons/lightbulb.js';
-
-export const stats = [
-  { value: '2', label: 'WRO World Finals · Germany 2022, Singapore 2025' },
-  { value: '1st', label: 'RiSE National Robotics Competition 2021' },
-  { value: '8+', label: 'Projects built' },
-  { value: 'NSS', label: 'National Service · CSIR-INSTI' },
-];
-
-export const skillGroups = [
-  {
-    title: 'Web & Apps',
-    icon: Globe,
-    skills: ['Full-Stack Web Development', 'Full-Stack App Development', 'Database Management', 'System Design'],
-  },
-  {
-    title: 'Robotics & IoT',
-    icon: Cpu,
-    skills: ['LEGO Robotics', 'Arduino', 'Internet of Things (IoT)', 'Sensors & Automation'],
-  },
-  {
-    title: 'Foundations',
-    icon: Code2,
-    skills: ['Computer Programming', 'Computer Networking', 'STEM Tutoring'],
-  },
+/** Most recent first. Shown on the home and about pages. */
+export const competitions = [
+  { year: '2026', name: 'World Robot Olympiad', detail: 'Coached Team Sankofa Tech to a Bronze medal in Puerto Rico' },
+  { year: '2025', name: 'World Robot Olympiad', detail: 'Coached two Ghana teams in Singapore, both Bronze medallists' },
+  { year: '2022', name: 'World Robot Olympiad', detail: 'Represented Ghana in Germany' },
+  { year: '2022', name: 'Robofest Online', detail: 'Represented Ghana' },
+  { year: '2021', name: 'RiSE National Robotics Competition', detail: 'Won 1st place' },
 ];
 
 export const otherInterests = [
@@ -44,92 +22,128 @@ export const otherInterests = [
 
 export const services = [
   {
-    title: 'Full-Stack Development',
-    description: 'Web and mobile applications with modern tech stacks',
-    icon: Code2,
+    title: 'Websites and apps',
+    description: 'Full-stack web and mobile applications, from the database to the screens people use.',
+    skills: ['Web development', 'App development', 'Database management', 'System design'],
   },
   {
-    title: 'Robotics & IoT',
-    description: 'LEGO robotics, Arduino projects, and IoT systems',
-    icon: Cpu,
+    title: 'Robotics and IoT',
+    description: 'LEGO robots, Arduino projects and connected devices that sense and react.',
+    skills: ['LEGO robotics', 'Arduino', 'Internet of Things', 'Sensors and automation'],
   },
   {
-    title: 'STEM Tutoring',
-    description: 'Programming and robotics education for students',
-    icon: BookOpen,
+    title: 'STEM tutoring',
+    description: 'Programming and robotics lessons for students.',
+    skills: ['Computer programming', 'Robotics tutoring', 'Mentoring'],
   },
   {
-    title: 'Tech Consulting',
-    description: 'System design and technology strategy advice',
-    icon: Lightbulb,
+    title: 'Tech advice',
+    description: 'Help with system design, networking and choosing the right technology.',
+    skills: ['System design', 'Computer networking'],
   },
 ];
 
 export const projectGroups = [
-  { id: 'work', title: 'Current & client work' },
+  { id: 'work', title: 'Current and client work' },
   { id: 'robotics', title: 'Robotics' },
   { id: 'school', title: 'School group projects' },
   { id: 'personal', title: 'Personal' },
 ];
 
-export const projects = [
+interface Project {
+  title: string;
+  group: string;
+  description: string;
+  tech: string[];
+  image: string;
+  /** Wider version for the home page. */
+  wideImage?: string;
+  /** Tailwind object-fit/position classes, when the default centre crop hides the subject. */
+  imagePosition?: string;
+  url?: string;
+  /** Route of a playable demo on this site. */
+  demo?: string;
+}
+
+export const projects: Project[] = [
+  {
+    title: 'The Talking Drum Renaissance',
+    group: 'robotics',
+    description:
+      "Team Sankofa Tech's project for the WRO 2026 international final in San Juan, Puerto Rico. It uses AI and robotics to revive Ghana's talking drum as a way to warn communities about dangerous weather. I coached the team for Mikrobot Academy, and it won a Bronze medal.",
+    tech: ['Coaching', 'Robotics', 'AI'],
+    image: '/images/talking-drum.webp',
+    imagePosition: 'object-[50%_45%]',
+  },
   {
     title: 'Research & Robotics at CSIR-INSTI',
     group: 'work',
-    description: 'Ongoing national service work at CSIR-INSTI, contributing to research projects and robotics projects.',
+    description: 'My national service work at CSIR-INSTI in Accra, contributing to research and robotics projects.',
     tech: ['Research', 'Robotics', 'National Service'],
-    image: '/images/csir-insti.jpg',
+    image: '/images/csir-insti-crop.webp',
   },
   {
     title: 'Melora',
     group: 'school',
-    description: 'Mobile app (2022)—a Shazam-like experience that lets users discover music by listening and download it directly to their devices.',
-    tech: ['Mobile', 'Java', 'Android'],
-    image: '/images/melora.jpg',
+    description: 'A 2022 mobile app that works like Shazam: it listens to a song, tells you what it is and lets you download it. I designed the UI and UX in Figma.',
+    tech: ['UI/UX design', 'Figma', 'Mobile', 'Java', 'Android'],
+    image: '/images/melora-crop.webp',
   },
   {
     title: 'Career Atlas',
     group: 'school',
-    description: 'Web project for job seekers and employers. Helps job seekers find opportunities and employers find talent.',
+    description: 'A website where job seekers find openings and employers find people to hire. I designed the interface and built the frontend.',
     tech: ['CSS', 'HTML', 'TypeScript', 'Java'],
-    image: '/images/career-atlas.jpg',
+    image: '/images/career-atlas-crop.webp',
   },
   {
     title: 'Echo Bank AI',
     group: 'school',
-    description: 'AI-powered website for the finance sector, built as part of studies to improve banking experience and reduce faulty transactions.',
+    description: 'A banking website that uses AI to help reduce faulty transactions, built as part of my studies. I built the frontend.',
     tech: ['AI', 'Web', 'HTML', 'CSS', 'TypeScript', 'Java'],
     image: '/images/echo-bank.jpg',
+    imagePosition: 'object-contain bg-white',
   },
   {
     title: 'SiteTrack',
     group: 'work',
-    description: 'Construction company management system for tracking projects, resources, and operations.',
+    description: 'A management system for construction companies covering worker attendance, payroll and stock transfers between sites. I built it for a company, and it is now in use.',
     tech: ['Web', 'Database', 'Management System'],
-    image: '/images/sitetrack.jpg',
+    image: '/images/sitetrack-crop.webp',
+    wideImage: '/images/sitetrack.jpg',
+    imagePosition: 'object-left-top',
   },
   {
-    title: 'LEGO Mindstorms EV3 — WRO 2025',
+    title: 'WRO 2025 RoboMission robots',
     group: 'robotics',
-    description: 'Programmed LEGO Mindstorms EV3 robot for WRO 2025 RoboMission Junior at CSIR: sensor integration, pathfinding algorithms, and geometry-based navigation. Delivered competition-ready robot with 95% task success rate.',
+    description: 'Two LEGO Mindstorms EV3 robots for the two Ghana teams I coached in Singapore: DYNAMITE (RoboMission Elementary) and APEX WARRIORS (RoboMission Junior). Both teams won Bronze medals.',
     tech: ['LEGO Mindstorms', 'EV3', 'Robotics', 'Sensors', 'Algorithms'],
-    image: '/images/wro-2025.jpg',
+    image: '/images/wro-2025-crop.webp',
   },
   {
-    title: 'RiSE Robotics Competition 2021',
+    title: 'WRO run analyzer',
     group: 'robotics',
-    description: '1st Place and trophy in the Robotics-inspired Science Education (RiSE) competition by Ghana Robotics Academy Foundation—National Robotics Competition 2021.',
+    description:
+      "A tool I'm building that tracks a robot in phone video of its practice runs, compares each run with the planned path and shows which part of a mission to fix first. So far it has been tested on simulated runs.",
+    tech: ['Python', 'Computer vision', 'Robotics'],
+    image: '/images/run-analyzer.webp',
+    imagePosition: 'object-contain bg-white',
+  },
+  {
+    title: 'RiSE 2021 national competition',
+    group: 'robotics',
+    description: 'Won 1st place and the trophy at the Robotics-inspired Science Education (RiSE) national competition, run by the Ghana Robotics Academy Foundation.',
     tech: ['Robotics', 'Competition', 'STEM'],
-    // local image optimized into public/images/robot.* by the optimize-images script
-    image: '/images/robot.jpg',
+    image: '/images/rise-2021.webp',
   },
   {
     title: 'Snake Game',
     group: 'personal',
-    description: 'Classic Snake game built with Python and Pygame. Features customizable background, Easy/Medium/Hard difficulty levels, special food items, sound effects, and high score tracking.',
+    description: 'The classic game in Python, with three difficulty levels, special food, sound effects, high scores and custom backgrounds.',
     tech: ['Python', 'Pygame'],
-    image: '/images/snake.jpg',
+    image: '/images/snake-crop.webp',
     url: 'https://github.com/KT-Devv/Snake_game',
+    demo: '/snake',
   },
 ];
 
@@ -138,31 +152,48 @@ export const education = [
     degree: 'High School Diploma',
     course: 'General Science',
     institution: 'Our Lady of Grace Senior High School',
-    year: '2019-2022',
+    year: '2019 to 2022',
     status: 'Graduated',
   },
     {
     degree: 'BSc Computer Science',
     course: 'Computer Science',
     institution: 'Kwame Nkrumah University of Science and Technology',
-    year: '2022 - 2026',
-    status: 'Completed · Graduating Feb 2027',
+    year: '2022 to 2026',
+    status: 'Completed, graduating February 2027',
   },
 ];
 
 export const experience = [
   {
-    role: 'National Service Personnel',
+    role: 'Research Intern (National Service)',
+    organization: 'Electronics Division, CSIR-INSTI',
+    year: 'Nov 2026 to now',
+    description:
+      'Working on research projects in the division. Set up and exhibited robots at the AI and Robotics Exhibition 2026.',
+  },
+  {
+    role: 'Robotics Coach',
+    organization: 'Mikrobot Academy',
+    year: 'Oct 2025 to now',
+    description: 'Preparing and coaching teams for the World Robot Olympiad.',
+  },
+  {
+    role: 'Intern',
     organization: 'CSIR-INSTI',
-    year: 'Nov 2026 - Present',
-    status: 'Current',
-    description: 'Contributing to research projects and robotics projects.',
+    year: 'May and Oct to Nov 2025',
+    description: 'Helped prepare for the RoboMission qualifiers, then coached two teams for the WRO international final.',
+  },
+  {
+    role: 'Volunteer',
+    organization: 'Ghana Robotics Academy Foundation (GRAF)',
+    year: 'Jan 2024 to now',
+    description: 'Volunteering with the foundation.',
   },
 ];
 
 export const contact = {
   email: 'ohenebantim14@gmail.com',
-  phone: '+233 25 631 8601',
   location: 'Accra, Ghana',
   linkedin: 'https://www.linkedin.com/in/oheneba-ntim-595700230',
 };

@@ -16,7 +16,7 @@ export const pageMeta: Record<string, PageMeta> = {
   '/about': {
     title: 'About — Ktdevv',
     description:
-      'Computer Scientist (KNUST, graduating February 2027) and national service personnel at CSIR-INSTI working on research and robotics projects. RiSE 2021 winner, WRO 2022 and 2025 competitor, STEM mentor.',
+      'Computer Scientist (KNUST, graduating February 2027) and national service personnel at CSIR-INSTI working on research and robotics projects. RiSE 2021 winner, WRO 2022 and 2025 competitor, WRO 2026 coach.',
   },
   '/services': {
     title: 'Services & Skills — Ktdevv',
@@ -26,12 +26,16 @@ export const pageMeta: Record<string, PageMeta> = {
   '/projects': {
     title: 'Projects — Ktdevv',
     description:
-      'Featured work: mobile and web apps, an AI banking site, a construction management system, and LEGO Mindstorms robotics for WRO 2025.',
+      'Featured work: mobile and web apps, an AI banking site, a construction management system, and robotics projects from WRO 2025 and WRO 2026.',
   },
   '/education': {
     title: 'Education & Experience — Ktdevv',
     description:
       'National service at CSIR-INSTI (research and robotics), BSc Computer Science from KNUST, and General Science at Our Lady of Grace SHS.',
+  },
+  '/snake': {
+    title: 'Snake — Ktdevv',
+    description: 'Play a browser version of my Snake game, with four modes and three speeds.',
   },
   '/contact': {
     title: 'Contact — Ktdevv',

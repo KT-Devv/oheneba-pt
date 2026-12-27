@@ -1,95 +1,46 @@
 import React from 'react';
-import Cpu from 'lucide-react/dist/esm/icons/cpu.js';
+import { Link } from 'react-router-dom';
 import { projectGroups, projects } from '../data/portfolio';
-import { BlurFade } from '@/components/ui/blur-fade';
-import { MagicCard } from '@/components/ui/magic-card';
-import { SectionHeading } from '@/components/ui/section-heading';
-import { TiltCard } from '@/components/ui/tilt-card';
+import { ProjectImage } from '@/components/site/ProjectImage';
+import { cn } from '@/lib/utils';
 
-export const Projects: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-void bg-grid text-white pt-24">
-      <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading number="03" title="Featured Projects" as="h1" />
-          <div className="space-y-20">
-          {projectGroups.map((group) => (
-          <div key={group.id}>
-          <h2 className="mb-8 flex items-center gap-4 font-mono text-sm uppercase tracking-widest text-accent">
-            {group.title}
-            <span aria-hidden="true" className="h-px flex-1 bg-border" />
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {projects.filter((project) => project.group === group.id).map((project, index) => {
-              const card = (
-                <>
-                  <div className="relative h-52 overflow-hidden">
-                    {!project.image ? (
-                      <div className="w-full h-full bg-gradient-to-br from-accent/20 via-surface to-void flex items-center justify-center">
-                        <Cpu className="w-14 h-14 text-accent/70" aria-hidden="true" />
-                      </div>
-                    ) : project.image.startsWith('/images/') ? (
-                      <picture>
-                        <source srcSet={project.image.replace('.jpg', '.avif')} type="image/avif" />
-                        <source srcSet={project.image.replace('.jpg', '-800.webp')} type="image/webp" />
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      </picture>
-                    ) : (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-void/20 to-transparent" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-accent transition-colors">{project.title}</h3>
-                    <p className="text-gray-500 mb-5 text-base leading-relaxed">{project.description}</p>
-                    {'url' in project && project.url && (
-                      <p className="mb-4 text-sm font-mono text-accent">View on GitHub →</p>
-                    )}
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs font-mono bg-accent-dim border border-accent/30 text-accent px-2.5 py-1 rounded-lg"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              );
-              return (
-                <BlurFade key={project.title} delay={(index % 2) * 0.08} className="h-full">
-                  <TiltCard className="h-full">
-                    <MagicCard className="h-full" gradientSize={320}>
-                      {'url' in project && project.url ? (
-                        <a href={project.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-                          {card}
-                        </a>
-                      ) : (
-                        card
-                      )}
-                    </MagicCard>
-                  </TiltCard>
-                </BlurFade>
-              );
-            })}
+export const Projects: React.FC = () => (
+  <div className="page pb-28 pt-16 md:pt-24">
+    <h1 className="type-display">Projects</h1>
+    {projectGroups.map((group) => {
+      const items = projects.filter((project) => project.group === group.id);
+      const compact = group.id === 'school' || group.id === 'personal';
+      return (
+        <section key={group.id} className="mt-20 border-t-[10px] border-ink pt-7 md:mt-24">
+          <h2 className="type-title">{group.title}</h2>
+          <div className={cn('mt-10', compact ? 'grid gap-x-10 gap-y-14 md:grid-cols-3' : 'space-y-16')}>
+            {items.map((project) => (
+              <article key={project.title} className={cn(!compact && 'grid items-start gap-x-12 gap-y-6 md:grid-cols-2')}>
+                <div className={compact ? 'h-60' : 'h-64 md:h-80'}>
+                  <ProjectImage src={project.image} alt={project.title} className={project.imagePosition} />
+                </div>
+                <div className={cn(compact && 'mt-5')}>
+                  <h3 className="type-heading">{project.title}</h3>
+                  <p className="mt-2 max-w-[34rem] text-muted">{project.description}</p>
+                  <p className="mt-4 text-base">
+                    {project.tech.join(', ')}
+                  </p>
+                  {project.demo && (
+                    <Link to={project.demo} className="link mr-6 mt-4 inline-block">
+                      Play it in your browser
+                    </Link>
+                  )}
+                  {project.url && (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block">
+                      View code on GitHub
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-          </div>
-          ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
+        </section>
+      );
+    })}
+  </div>
+);

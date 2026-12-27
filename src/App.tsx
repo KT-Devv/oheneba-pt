@@ -8,6 +8,7 @@ const pageLoaders: Record<string, () => Promise<unknown>> = {
   '/projects': () => import('./pages/Projects'),
   '/education': () => import('./pages/Education'),
   '/contact': () => import('./pages/Contact'),
+  '/snake': () => import('./pages/Snake'),
 };
 
 // Start fetching the shell and the current route's page in parallel instead of
@@ -28,12 +29,13 @@ const Services = lazy(() => import('./pages/Services').then(m => ({ default: m.S
 const Projects = lazy(() => import('./pages/Projects').then(m => ({ default: m.Projects })));
 const Education = lazy(() => import('./pages/Education').then(m => ({ default: m.Education })));
 const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const Snake = lazy(() => import('./pages/Snake').then(m => ({ default: m.Snake })));
 const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 
 function App() {
   return (
     <Router>
-      <Suspense fallback={<div aria-busy="true" className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <Suspense fallback={<div aria-busy="true" className="min-h-screen"></div>}>
         <Shell>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -42,6 +44,7 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/education" element={<Education />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/snake" element={<Snake />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Shell>
