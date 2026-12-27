@@ -29,8 +29,15 @@ export default {
         spotlight: 'spotlight 2s ease 0.75s 1 forwards',
         'border-spin': 'border-spin var(--duration, 6s) linear infinite',
         float: 'float 5s ease-in-out infinite',
+        fly: 'fly 0.9s ease-in-out infinite',
       },
       keyframes: {
+        fly: {
+          '0%': { transform: 'translate(0, 0)', opacity: '1' },
+          '45%': { transform: 'translate(10px, -10px)', opacity: '0' },
+          '55%': { transform: 'translate(-10px, 10px)', opacity: '0' },
+          '100%': { transform: 'translate(0, 0)', opacity: '1' },
+        },
         'border-spin': {
           to: { transform: 'rotate(360deg)' },
         },

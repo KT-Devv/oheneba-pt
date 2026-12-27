@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Github from 'lucide-react/dist/esm/icons/github.js';
 import Linkedin from 'lucide-react/dist/esm/icons/linkedin.js';
-import Mail from 'lucide-react/dist/esm/icons/mail.js';
+import Send from 'lucide-react/dist/esm/icons/send.js';
 import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down.js';
 import User from 'lucide-react/dist/esm/icons/user.js';
 import { stats, contact } from '../data/portfolio';
@@ -102,9 +102,15 @@ export const Home: React.FC = () => {
           </BlurFade>
           <BlurFade blur="6px" inView={false} delay={0.28} className="flex flex-wrap justify-center items-center gap-4">
             <ShimmerButton as={Link} to="/contact">
-              <Mail className="w-5 h-5" />
+              <Send className="w-5 h-5 group-hover:animate-fly" />
               Contact me
             </ShimmerButton>
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center h-12 px-6 rounded-lg border border-accent/40 font-mono text-sm font-semibold text-accent hover:bg-accent/10 transition-colors"
+            >
+              View projects
+            </Link>
             <motion.a
               href={contact.linkedin}
               target="_blank"

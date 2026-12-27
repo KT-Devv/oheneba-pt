@@ -39,7 +39,7 @@ export const Services: React.FC = () => {
       {/* Skills Section */}
       <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading number="03" title="Skill Set" />
+          <SectionHeading title="Skill Set" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
             {skillGroups.map((group, index) => {
               const IconComponent = group.icon;

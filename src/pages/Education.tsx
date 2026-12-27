@@ -63,7 +63,7 @@ export const Education: React.FC = () => {
       {/* Education Section */}
       <section className="py-24 md:py-32 px-6 border-t border-border">
         <div className="max-w-3xl mx-auto">
-          <SectionHeading number="05" title="Education & Experience" as="h1" />
+          <SectionHeading number="04" title="Education & Experience" as="h1" />
           <Timeline data={timelineData} />
         </div>
       </section>
@@ -71,7 +71,7 @@ export const Education: React.FC = () => {
       {/* Interests Section */}
       <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
         <div className="max-w-4xl mx-auto">
-          <SectionHeading number="06" title="Interests" />
+          <SectionHeading title="Interests" />
           <ul className="flex flex-wrap justify-center gap-4">
             {otherInterests.map((interest, i) => (
               <motion.li
