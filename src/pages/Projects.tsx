@@ -1,6 +1,6 @@
 import React from 'react';
 import Cpu from 'lucide-react/dist/esm/icons/cpu.js';
-import { projects } from '../data/portfolio';
+import { projectGroups, projects } from '../data/portfolio';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { MagicCard } from '@/components/ui/magic-card';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -11,9 +11,16 @@ export const Projects: React.FC = () => {
     <div className="min-h-screen bg-void bg-grid text-white pt-24">
       <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading number="04" title="Featured Projects" as="h1" />
+          <SectionHeading number="03" title="Featured Projects" as="h1" />
+          <div className="space-y-20">
+          {projectGroups.map((group) => (
+          <div key={group.id}>
+          <h2 className="mb-8 flex items-center gap-4 font-mono text-sm uppercase tracking-widest text-accent">
+            {group.title}
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {projects.map((project, index) => {
+            {projects.filter((project) => project.group === group.id).map((project, index) => {
               const card = (
                 <>
                   <div className="relative h-52 overflow-hidden">
@@ -77,6 +84,9 @@ export const Projects: React.FC = () => {
                 </BlurFade>
               );
             })}
+          </div>
+          </div>
+          ))}
           </div>
         </div>
       </section>

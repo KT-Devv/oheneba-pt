@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Send from 'lucide-react/dist/esm/icons/send.js';
 import Mail from 'lucide-react/dist/esm/icons/mail.js';
 import MapPin from 'lucide-react/dist/esm/icons/map-pin.js';
 import Linkedin from 'lucide-react/dist/esm/icons/linkedin.js';
@@ -19,14 +20,12 @@ export const Contact: React.FC = () => {
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      formData.name ? `Message from ${formData.name} (${formData.email})` : `Message from portfolio (${formData.email || 'no email'})`
-    );
-    const body = encodeURIComponent(formData.message || '(No message provided)');
+    const subject = encodeURIComponent(`Message from ${formData.name.trim()} (${formData.email})`);
+    const body = encodeURIComponent(formData.message.trim());
     const mailto = `mailto:${contact.email}?subject=${subject}&body=${body}`;
     setFormStatus('opening');
     window.location.href = mailto;
-    setFormData({ name: '', email: '', message: '' });
+    // The text stays in the form in case no email app opened.
     resetTimer.current = setTimeout(() => setFormStatus('idle'), 1500);
   };
 
@@ -34,7 +33,7 @@ export const Contact: React.FC = () => {
     <div className="min-h-screen bg-void bg-grid text-white pt-24">
       <section className="py-24 md:py-32 px-6 border-t border-border bg-surface/20">
         <div className="max-w-5xl mx-auto">
-          <SectionHeading number="07" title="Get In Touch" as="h1" />
+          <SectionHeading number="05" title="Get In Touch" as="h1" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <BlurFade direction="right" offset={24} className="space-y-8">
               <h2 className="text-xl font-semibold font-mono text-accent">Let's Connect</h2>
@@ -72,6 +71,8 @@ export const Contact: React.FC = () => {
                 <form className="space-y-5" onSubmit={handleContactSubmit}>
                   <input
                     type="text"
+                    required
+                    pattern=".*\S.*"
                     name="name"
                     autoComplete="name"
                     aria-label="Your name"
@@ -82,6 +83,7 @@ export const Contact: React.FC = () => {
                   />
                   <input
                     type="email"
+                    required
                     name="email"
                     autoComplete="email"
                     aria-label="Your email"
@@ -91,6 +93,7 @@ export const Contact: React.FC = () => {
                     className={fieldClass}
                   />
                   <textarea
+                    required
                     name="message"
                     aria-label="Your message"
                     placeholder="Your Message"
@@ -102,10 +105,12 @@ export const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={formStatus === 'opening'}
-                    className="w-full bg-accent hover:bg-accent/90 disabled:opacity-70 disabled:cursor-not-allowed text-void font-semibold py-4 rounded-xl font-mono text-base transition-all duration-200 shadow-glow-sm hover:-translate-y-0.5 active:translate-y-px"
+                    className="group w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 disabled:opacity-70 disabled:cursor-not-allowed text-void font-semibold py-4 rounded-xl font-mono text-base transition-all duration-200 shadow-glow-sm hover:-translate-y-0.5 active:translate-y-px"
                   >
+                    <Send className="w-5 h-5 group-hover:animate-fly" aria-hidden="true" />
                     {formStatus === 'opening' ? 'Opening email…' : 'Send Message'}
                   </button>
+                  <p className="text-center text-sm text-gray-500">Opens in your email app. You can also write to the address shown.</p>
                 </form>
                 <BorderBeam arc={80} duration={8} />
               </div>

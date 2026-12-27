@@ -65,45 +65,59 @@ export const services = [
   },
 ];
 
+export const projectGroups = [
+  { id: 'work', title: 'Current & client work' },
+  { id: 'robotics', title: 'Robotics' },
+  { id: 'school', title: 'School group projects' },
+  { id: 'personal', title: 'Personal' },
+];
+
 export const projects = [
   {
     title: 'Research & Robotics at CSIR-INSTI',
+    group: 'work',
     description: 'Ongoing national service work at CSIR-INSTI, contributing to research projects and robotics projects.',
     tech: ['Research', 'Robotics', 'National Service'],
     image: '/images/csir-insti.jpg',
   },
   {
     title: 'Melora',
-    description: 'Mobile app group project (2022)—a Shazam-like experience that lets users discover music by listening and download it directly to their devices.',
+    group: 'school',
+    description: 'Mobile app (2022)—a Shazam-like experience that lets users discover music by listening and download it directly to their devices.',
     tech: ['Mobile', 'Java', 'Android'],
     image: '/images/melora.jpg',
   },
   {
     title: 'Career Atlas',
+    group: 'school',
     description: 'Web project for job seekers and employers. Helps job seekers find opportunities and employers find talent.',
     tech: ['CSS', 'HTML', 'TypeScript', 'Java'],
     image: '/images/career-atlas.jpg',
   },
   {
     title: 'Echo Bank AI',
+    group: 'school',
     description: 'AI-powered website for the finance sector, built as part of studies to improve banking experience and reduce faulty transactions.',
     tech: ['AI', 'Web', 'HTML', 'CSS', 'TypeScript', 'Java'],
     image: '/images/echo-bank.jpg',
   },
   {
     title: 'SiteTrack',
+    group: 'work',
     description: 'Construction company management system for tracking projects, resources, and operations.',
     tech: ['Web', 'Database', 'Management System'],
     image: '/images/sitetrack.jpg',
   },
   {
     title: 'LEGO Mindstorms EV3 — WRO 2025',
+    group: 'robotics',
     description: 'Programmed LEGO Mindstorms EV3 robot for WRO 2025 RoboMission Junior at CSIR: sensor integration, pathfinding algorithms, and geometry-based navigation. Delivered competition-ready robot with 95% task success rate.',
     tech: ['LEGO Mindstorms', 'EV3', 'Robotics', 'Sensors', 'Algorithms'],
     image: '/images/wro-2025.jpg',
   },
   {
     title: 'RiSE Robotics Competition 2021',
+    group: 'robotics',
     description: '1st Place and trophy in the Robotics-inspired Science Education (RiSE) competition by Ghana Robotics Academy Foundation—National Robotics Competition 2021.',
     tech: ['Robotics', 'Competition', 'STEM'],
     // local image optimized into public/images/robot.* by the optimize-images script
@@ -111,6 +125,7 @@ export const projects = [
   },
   {
     title: 'Snake Game',
+    group: 'personal',
     description: 'Classic Snake game built with Python and Pygame. Features customizable background, Easy/Medium/Hard difficulty levels, special food items, sound effects, and high score tracking.',
     tech: ['Python', 'Pygame'],
     image: '/images/snake.jpg',

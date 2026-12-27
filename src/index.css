@@ -90,6 +90,7 @@ html.smooth-cursor-active * {
   .animate-gradient-x,
   .animate-border-spin,
   .animate-float,
+  .group:hover .group-hover\:animate-fly,
   .animate-bounce {
     animation: none !important;
   }
